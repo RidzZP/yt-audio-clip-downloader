@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  yt-downloader:
+    build: .
+    container_name: yt-audio-downloader
+    ports:
+      - "8083:8080"
+    environment:
+      - GIN_MODE=release
+    restart: unless-stopped

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Audio Clip Downloader</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="glowing-orb orb-1"></div>
+    <div class="glowing-orb orb-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-wrapper">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-scissors"></i>
+                </div>
+                <h1>YT Audio <span class="gradient-text">Cutter</span></h1>
+            </div>
+            <p class="subtitle">Extract and trim high-quality MP3 clips from any YouTube video in seconds.</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="card search-card">
+            <div class="input-group">
+                <div class="input-icon">
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+                <input type="text" id="video-url" placeholder="Paste YouTube video URL here (e.g., https://youtube.com/watch?v=...)" autocomplete="off">
+                <button id="load-btn" class="btn btn-primary">
+                    <span class="btn-text">Load Video</span>
+                    <span class="btn-loader hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                </button>
+            </div>
+            <div id="url-error" class="error-msg hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i> <span id="error-text">Please enter a valid YouTube URL</span>
+            </div>
+        </div>
+
+        <!-- Preview & Config Section -->
+        <div id="preview-section" class="card preview-card hidden">
+            <div class="preview-layout">
+                <!-- Video Thumbnail & Info -->
+                <div class="video-preview-info">
+                    <div class="thumbnail-wrapper">
+                        <img id="vid-thumbnail" src="" alt="Video Thumbnail">
+                        <span id="vid-duration-badge" class="badge">00:00:00</span>
+                    </div>
+                    <div class="metadata">
+                        <h2 id="vid-title">Video Title</h2>
+                        <p id="vid-channel"><i class="fa-solid fa-user-astronaut"></i> Channel Name</p>
+                    </div>
+                </div>
+
+                <!-- Trim Controls -->
+                <div class="trim-controls">
+                    <h3><i class="fa-solid fa-sliders"></i> Select Time Range</h3>
+                    <div class="time-inputs">
+                        <div class="time-field">
+                            <label for="start-time">Start Time</label>
+                            <div class="time-input-wrapper">
+                                <i class="fa-solid fa-play"></i>
+                                <input type="text" id="start-time" value="00:00:00" placeholder="HH:MM:SS">
+                            </div>
+                            <span class="field-hint">Format: HH:MM:SS</span>
+                        </div>
+                        <div class="time-field">
+                            <label for="end-time">End Time</label>
+                            <div class="time-input-wrapper">
+                                <i class="fa-solid fa-stop"></i>
+                                <input type="text" id="end-time" value="00:00:00" placeholder="HH:MM:SS">
+                            </div>
+                            <span class="field-hint">Format: HH:MM:SS</span>
+                        </div>
+                    </div>
+
+                    <div id="trim-error" class="error-msg hidden">
+                        <i class="fa-solid fa-circle-exclamation"></i> <span id="trim-error-text">End time must be greater than start time</span>
+                    </div>
+
+                    <button id="generate-btn" class="btn btn-secondary btn-block">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate MP3 Clip
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div id="progress-section" class="card progress-card hidden">
+            <div class="progress-header">
+                <div class="progress-status">
+                    <i class="fa-solid fa-circle-notch fa-spin status-spinner"></i>
+                    <span id="progress-msg">Preparing...</span>
+                </div>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar-wrapper">
+                <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+            </div>
+            <div class="progress-details">
+                <p>Do not close this page. We are fetching the video and converting your clip.</p>
+            </div>
+        </div>
+
+        <!-- Success Section -->
+        <div id="success-section" class="card success-card hidden">
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2>Clip Ready for Download!</h2>
+            <p id="success-summary">Your MP3 file is generated and ready to download.</p>
+            <div class="success-actions">
+                <a id="download-link" href="#" class="btn btn-success btn-block" download>
+                    <i class="fa-solid fa-cloud-arrow-down"></i> Download MP3
+                </a>
+                <button id="reset-btn" class="btn btn-outline btn-block">
+                    <i class="fa-solid fa-rotate-left"></i> Cut Another Clip
+                </button>
+            </div>
+            <p class="download-expiry"><i class="fa-solid fa-clock"></i> The download link will expire in 15 minutes.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 YT Audio Cutter. Made with <i class="fa-solid fa-heart" style="color: #ef4444;"></i> in Docker.</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="/js/app.js"></script>
+</body>
+</html>
